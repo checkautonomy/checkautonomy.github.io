@@ -1,0 +1,17 @@
+# Puts the finished downloads on the Releases page. The files arrive in parts on a branch named files/TAG, because GitHub refuses single files over 100 MB in a branch.
+name: Release
+on: { push: { branches: ['files/**'] } }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          TAG="${GITHUB_REF_NAME#files/}"; cd parts; mkdir ../done
+          for f in $(ls | sed 's/\.part-[a-z]*$//' | sort -u); do cat "$f".part-* > "../done/$f"; done
+          cd ../done; sha256sum -c ../SHA256SUMS.txt
+          gh release create "$TAG" --target main --title "Autonomy $TAG" --notes-file ../notes.md ./* ../SHA256SUMS.txt
+          gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$GITHUB_REF_NAME"
