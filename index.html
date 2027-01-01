@@ -63,13 +63,37 @@
 <li><b>Not there yet.</b> It has no notifications, no report and no “too strict” answer. Our tests so far use made-up steps.</li></ul>
 <div class="btns"><a class="btn dark" href="#download-codex">Get the Codex draft</a></div></div></div>
 <p class="both">Both can miss a broken rule, so keep your backups.</p>
+<div class="plug two" id="commands"><div><h3>What you can type in Claude Code</h3>
+<dl class="say"><dt><code>/autonomy</code></dt><dd>Shows your rules and the settings.</dd>
+<dt><code>/autonomy:rule never delete my passport</code></dt><dd>Adds a rule in your own words. You see what it will check, and it only counts once you say yes.</dd>
+<dt><code>/autonomy:report</code></dt><dd>Shows what Claude did in recent sessions and suggests rules.</dd>
+<dt><code>/autonomy flag</code></dt><dd>Lists Claude’s last steps, so you can mark one that bothered you even if no rule was about it. Add its number, such as <code>flag 12</code>.</dd>
+<dt><code>/autonomy review</code></dt><dd>Asks what you thought of steps that were stopped or broke a rule.</dd>
+<dt><code>/autonomy answers</code></dt><dd>Counts your answers for each kind of job.</dd>
+<dt><code>/autonomy log</code></dt><dd>Shows what was stopped, asked or judged.</dd>
+<dt><code>/autonomy off 2</code></dt><dd>Turns rule 2 off. <code>on 2</code> turns it back on, and <code>remove 2</code> deletes it.</dd>
+<dt><code>/autonomy stop off</code></dt><dd>Gives you warnings only, so Claude is never held up. <code>stop on</code> goes back.</dd>
+<dt><code>/autonomy notify off</code></dt><dd>Turns notifications off. <code>notify on</code> turns them on and sends a test.</dd>
+<dt><code>/autonomy haiku off</code></dt><dd>Keeps Claude Haiku out of the check. You are asked about unclear steps instead.</dd>
+<dt><code>/autonomy sync</code></dt><dd>Compares your rules with the Autonomy app again.</dd>
+</dl></div>
+<div><h3>What you can type in Codex</h3>
+<dl class="say"><dt><code>autonomy list</code></dt><dd>Shows your rules.</dd>
+<dt><code>autonomy never delete passport</code></dt><dd>Tries to stop Codex from deleting files with “passport” in the name. Use <code>delete</code>, <code>change</code>, <code>read</code> or <code>online</code>.</dd>
+<dt><code>autonomy ask online</code></dt><dd>Tells Codex to ask you before it sends, uploads or syncs anything. <code>ask</code> works with the same four words.</dd>
+<dt><code>autonomy confirm</code></dt><dd>Saves the rule you were just shown. Without it, nothing changes.</dd>
+<dt><code>yes, once</code></dt><dd>Allows the step that was just held up, one time, within ten minutes.</dd>
+<dt><code>autonomy remove 1</code></dt><dd>Takes rule 1 out, after you confirm.</dd>
+<dt><code>autonomy import</code></dt><dd>Copies in the rules from the Autonomy app, after you confirm.</dd>
+<dt><code>autonomy help</code></dt><dd>Shows these commands.</dd>
+</dl></div></div>
 <table class="stack"><thead><tr><th>question</th><th>the app</th><th>Claude plugin</th><th>Codex plugin, first draft</th></tr></thead><tbody>
 <tr><td>When does it check?</td><td>After a step</td><td>Before a step</td><td>Before a step</td></tr>
 <tr><td>Can it stop a step?</td><td>No</td><td>It tries to, unless you choose warnings only</td><td>It tries to, but Codex goes ahead if the plugin fails</td></tr>
 <tr><td>Which agents does it cover?</td><td class="run">Claude Code and Codex</td><td>Claude Code</td><td>Codex in PowerShell</td></tr>
 <tr><td>Who judges an unclear step?</td><td>You choose</td><td>Claude Haiku on your own plan, then you</td><td>You</td></tr>
 <tr><td>Does it use the app’s rules?</td><td>They are its own</td><td class="run">Yes, both keep one set</td><td>It can copy them in when you ask</td></tr></tbody></table>
-<details><summary>Technical details</summary><p>A plugin is code that runs inside your agent, so only install one if you trust us. We shrink our code before we pack it, so the files aren’t easy to read.</p><p>The Claude plugin works in the terminal and in the Code tab of the desktop app. It doesn’t work in normal Claude chats. Claude Code deletes the plugin’s own copy of your rules if you don’t use it for a while, usually 30 days.</p><p>A “never” rule stops a Claude step without asking, so type <code>/autonomy review</code> to answer afterwards. <code>/autonomy flag</code> marks a step that bothered you, and <code>/autonomy answers</code> counts your answers.</p><p>To update the Claude plugin, replace the <code>Autonomy-plugin</code> folder with the new one and start a new session.</p></details></div></section>
+<details><summary>Technical details</summary><p>A plugin is code that runs inside your agent, so only install one if you trust us. We shrink our code before we pack it, so the files aren’t easy to read.</p><p>The Claude plugin works in the terminal and in the Code tab of the desktop app. It doesn’t work in normal Claude chats. Claude Code deletes the plugin’s own copy of your rules if you don’t use it for a while, usually 30 days.</p><p>A “never” rule stops a Claude step without asking, so type <code>/autonomy review</code> to answer afterwards.</p><p>To update the Claude plugin, replace the <code>Autonomy-plugin</code> folder with the new one and start a new session.</p></details></div></section>
 
 <section class="fn" id="data"><h2><u>def</u> <b>keep_<wbr>it_<wbr>on_<wbr>this_<wbr>computer</b>(data):</h2>
 <div class="body"><p class="doc">We never receive your records, your rules or your report. An AI company sees a part only if you paste a request into your own AI, connect your own key, or use the Claude plugin.</p>
