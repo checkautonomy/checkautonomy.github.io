@@ -47,29 +47,32 @@
 <details><summary>Technical details</summary><p>Plain code settles the clear rules. For a rule that needs judgement, such as “never send anything rude to a client”, you choose who decides: yourself, Qwen running on your computer, or Claude, ChatGPT or Grok with your own key.</p><p>Qwen is a 2.7 GB download and uses about 3 GB of memory while it answers. It misses more than the large models do.</p></details></div></div></section>
 
 <section class="fn" id="plugins"><h2><u>class</u> <b>Plugin</b>(Autonomy):</h2>
-<div class="body"><p class="doc">The app reads the record after a step. A plugin sits inside your agent and compares each step with your rules before it happens. You don’t need the app to use one.</p>
+<div class="body"><p class="doc">The app reads the record after a step. A plugin sits inside your agent and compares each step with your rules before it happens. You don’t need the app to use one, but <a href="#together">they do more together</a>.</p>
 <div class="plug two"><div><h3>For Claude Code</h3>
-<p>It tells you when Claude is about to break one of your rules, and keeps track of what you thought of it.</p>
+<p>It tells you when Claude is about to break one of your rules, and learns from your answers how much you’re happy to leave to Claude.</p>
 <ul><li><b>Rules in your own words.</b> Write “never delete my passport”. You see what it will check, and it only counts once you say yes.</li>
 <li><b>Notifications.</b> You get one when a rule is broken or when Claude is waiting for your answer. You can have warnings only.</li>
 <li><b>Your answers.</b> Say “OK this time”, “Not OK” or “Rule is too strict”. If a rule is too strict, you pick how to loosen it.</li>
-<li><b>A report.</b> It shows what Claude did in recent sessions and what you were comfortable with. Then it suggests what to leave alone, what to look over afterwards and what should ask you first.</li></ul>
+<li><b>“Was this fine?”</b> Now and then it asks about an ordinary step that no rule covers. Claude never waits for it, and you can ignore it.</li>
+<li><b>Three lists.</b> Your answers sort each kind of job into “leave it alone”, “check after” or “ask me first”. The lists are advice, and they never change a rule.</li>
+<li><b>A report.</b> It shows what Claude did in recent sessions beside your three lists, and suggests rules for you to approve.</li></ul>
 <div class="btns"><a class="btn dark" href="#download-claude">Get the Claude plugin</a></div></div>
 <div><h3>For Codex, a first draft</h3>
 <p>It compares each Codex step with a short list of rules on your computer. It is simpler than the Claude plugin.</p>
 <ul><li><b>Short rules.</b> Type <code>autonomy never delete passport</code> or <code>autonomy ask online</code>. They cover deleting, changing, reading and sending online.</li>
 <li><b>Questions in the chat.</b> When a step needs your yes, Codex is told to ask you. Type “yes, once” to allow that one step.</li>
 <li><b>No AI in the check.</b> Plain code on your computer compares the step with your rules.</li>
-<li><b>Not there yet.</b> It has no notifications, no report and no “too strict” answer. Our tests so far use made-up steps.</li></ul>
+<li><b>Not there yet.</b> It has no notifications, no report, no lists and no “too strict” answer. Our tests so far use made-up steps.</li></ul>
 <div class="btns"><a class="btn dark" href="#download-codex">Get the Codex plugin</a></div></div></div>
 <p class="both">Both can miss a broken rule, so keep your backups.</p>
 <div class="plug two" id="commands"><div><h3>What you can type in Claude Code</h3>
 <dl class="say"><dt><code>/autonomy</code></dt><dd>Shows your rules and the settings.</dd>
 <dt><code>/autonomy:rule never delete my passport</code></dt><dd>Adds a rule in your own words. You see what it will check, and it only counts once you say yes.</dd>
-<dt><code>/autonomy:report</code></dt><dd>Shows what Claude did in recent sessions and suggests rules.</dd>
+<dt><code>/autonomy:report</code></dt><dd>Shows what Claude did in recent sessions and your three lists, then suggests rules.</dd>
 <dt><code>/autonomy flag</code></dt><dd>Lists Claude’s last steps, so you can mark one that bothered you even if no rule was about it. Add its number, such as <code>flag 12</code>.</dd>
 <dt><code>/autonomy review</code></dt><dd>Asks what you thought of steps that were stopped or broke a rule.</dd>
-<dt><code>/autonomy answers</code></dt><dd>Counts your answers for each kind of job.</dd>
+<dt><code>/autonomy answers</code></dt><dd>Shows the three lists: what to leave alone, check after, or be asked about first, and why each job is there.</dd>
+<dt><code>/autonomy questions off</code></dt><dd>Stops the “Was this fine?” questions. <code>questions on</code> brings them back.</dd>
 <dt><code>/autonomy log</code></dt><dd>Shows what was stopped, asked or judged.</dd>
 <dt><code>/autonomy off 2</code></dt><dd>Turns rule 2 off. <code>on 2</code> turns it back on, and <code>remove 2</code> deletes it.</dd>
 <dt><code>/autonomy stop off</code></dt><dd>Gives you warnings only, so Claude is never held up. <code>stop on</code> goes back.</dd>
@@ -92,8 +95,17 @@
 <tr><td>Can it stop a step?</td><td>No</td><td>It tries to, unless you choose warnings only</td><td>It tries to, but Codex goes ahead if the plugin fails</td></tr>
 <tr><td>Which agents does it cover?</td><td class="run">Claude Code and Codex</td><td>Claude Code</td><td>Codex in PowerShell</td></tr>
 <tr><td>Who judges an unclear step?</td><td>You choose</td><td>Claude Haiku on your own plan, then you</td><td>You</td></tr>
-<tr><td>Does it use the app’s rules?</td><td>They are its own</td><td class="run">Yes, both keep one set</td><td>It can copy them in when you ask</td></tr></tbody></table>
+<tr><td>Does it use the app’s rules?</td><td>They are its own</td><td class="run">Yes, both keep one set</td><td>It can copy them in when you ask</td></tr>
+<tr><td>Does it sort jobs by your answers?</td><td>Yes, on a Mac</td><td class="run">Yes</td><td>No</td></tr></tbody></table>
 <details><summary>Technical details</summary><p>A plugin is code that runs inside your agent, so only install one if you trust us. We shrink our code before we pack it, so the files aren’t easy to read.</p><p>The Claude plugin works in the terminal and in the Code tab of the desktop app. It doesn’t work in normal Claude chats. Claude Code deletes the plugin’s own copy of your rules if you don’t use it for a while, usually 30 days.</p><p>A “never” rule stops a Claude step without asking, so type <code>/autonomy review</code> to answer afterwards.</p><p>To update the Claude plugin, replace the <code>Autonomy-plugin</code> folder with the new one and start a new session.</p></details></div></section>
+
+<section class="fn split flip" id="together"><figure><img src="answers.png" width="1060" height="742" alt="The app’s Answers page. “Save versions of the code on this computer” is under leave it alone, with 11 OK answers. “Edit files in the project” is under check after, with 9 OK answers of the 30 it needs."><figcaption>The Answers page in the Mac app, version 1.5.0, with made-up answers</figcaption></figure>
+<div><h2><u>def</u> <b>better_<wbr>together</b>(app, plugin):</h2>
+<div class="body"><p class="doc">The Mac app and the Claude plugin each work alone. With both on one Mac, they share your rules and your answers.</p>
+<ul class="plain"><li><b>Answer once.</b> What you say in one counts in the other. If you said yes to a step in Claude Code, the app doesn’t alert you about it again.</li>
+<li><b>See how much to leave to Claude.</b> The app’s Answers page shows your three lists and which jobs moved. Your rules only change when you click.</li>
+<li><b>Catch up later.</b> Questions you missed in Claude Code wait on the app’s Checks page.</li></ul>
+<details><summary>Technical details</summary><p>This needs version 1.5.0 of the Mac app and 0.7.0 of the Claude plugin. The Windows app and the Codex plugin don’t share answers yet.</p><p>Any job whose mistakes usually can’t be undone stays under “ask me first”. So does one where at least 3 of your last 50 answers, and 1 in 5 of them, were “Not OK”. A job moves to “leave it alone” after 30 OKs with none “Not OK”, or after 10 if a mistake is quick to put right. Everything else is “check after”.</p><p>We picked those numbers ourselves. The lists show what you were comfortable with, not whether the work was right.</p><p>An answer in the app never lets Claude do a step that was stopped. An agent could fake that answer, so you allow a stopped step only in Claude Code, with <code>/autonomy review</code>.</p></details></div></div></section>
 
 <section class="fn" id="data"><h2><u>def</u> <b>keep_<wbr>it_<wbr>on_<wbr>this_<wbr>computer</b>(data):</h2>
 <div class="body"><p class="doc">We never receive your records, your rules or your report. An AI company sees a part only if you paste a request into your own AI, connect your own key, or use the Claude plugin.</p>
@@ -103,7 +115,7 @@
 <tr><td>The request for suggested rules</td><td>Your computer, until you paste it</td><td>The AI you paste it into</td></tr>
 <tr><td>A step that needs judgement</td><td>Your computer</td><td>The AI you chose, or None with Qwen</td></tr>
 <tr><td>A step the Claude plugin can’t settle</td><td>Your computer</td><td>Anthropic, through your own Claude plan</td></tr>
-<tr><td>Your answers in the Claude plugin</td><td>Your computer</td><td>Anthropic, only if you ask for a report with <code>/autonomy:report</code></td></tr></tbody></table>
+<tr><td>Your answers, in the app or the Claude plugin</td><td>Your computer</td><td>Anthropic, only if you ask for a report with <code>/autonomy:report</code></td></tr></tbody></table>
 <details><summary>Technical details</summary><p>Before a step goes to an AI company, the app swaps the names, addresses and keys it recognises for labels such as <code>[email 1]</code>, and shows you the result first. It can miss some, so read it before you send it.</p><p>If you use a key, the company’s own prices apply. The app stops at 200 questions a day.</p><p>Claude Code and Codex already send your work to the companies that make them. Autonomy doesn’t change that.</p></details></div></section>
 
 <section class="fn"><h2><i>&gt;&gt;&gt;</i> autonomy == <b>permission_<wbr>prompts</b><br><span class="false">False</span></h2>
@@ -126,7 +138,7 @@
 <p>We don’t sell agents, so we gain nothing from telling you to trust one. Some jobs are safe to leave alone, some need a look afterwards, and some should wait for your yes. You decide which is which.</p></div></section>
 
 <section class="fn" id="versions"><h2>autonomy.<b>__version__</b></h2>
-<ul class="vers"><li><b>1.4.0</b><time>The app, for Mac and Windows</time><p>Understands connected file apps and synced folders, and asks an AI only about what code can’t settle.</p></li><li><b>0.5.0</b><time>The Claude Code plugin</time><p>Lets you answer each alert, flag a step that bothered you, and loosen a rule that is too strict.</p></li><li><b>0.1.0</b><time>The Codex plugin, first draft</time><p>Checks steps in PowerShell on Windows. You add rules with a small setup program.</p></li></ul></section>
+<ul class="vers"><li><b>1.5.0</b><time>The Mac app</time><p>Shares answers with the Claude plugin, sorts jobs into three lists, and keeps the questions you missed.</p></li><li><b>0.7.0</b><time>The Claude Code plugin</time><p>Shares answers with the Mac app, asks “Was this fine?” about ordinary steps, and sorts jobs by your answers.</p></li><li><b>1.4.0</b><time>The Windows app</time><p>Understands connected file apps and synced folders, and asks an AI only about what code can’t settle.</p></li><li><b>0.1.0</b><time>The Codex plugin, first draft</time><p>Checks steps in PowerShell on Windows. You add rules with a small setup program.</p></li></ul></section>
 
 <section class="fn faqs" id="help"><div><h2><b>help</b>(autonomy)</h2></div>
 <div class="faq"><details open><summary>Is it a Python package?</summary><p>No. The site is dressed in Python because the people we’re building it for spend their day in code. You don’t need Python for any of it.</p></details>
