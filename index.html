@@ -49,6 +49,7 @@
 <section class="fn" id="plugins"><h2><u>class</u> <b>Plugin</b>(Autonomy):</h2>
 <div class="body"><p class="doc">The app tells you after a step. A plugin sits inside your agent and checks each step before it happens, so it can stop one or make the agent ask you.</p>
 <div class="plug"><div><p>Add a rule in plain words, such as “never delete my passport”. The plugin shows you what it will check, and the rule only counts once you say yes.</p>
+<p>In Claude Code you can also say what you thought of a step: “OK this time”, “Not OK” or “Rule is too strict”. If a rule is too strict, you pick how to loosen it.</p>
 <p>There is one for Claude Code and a first draft for Codex. You don’t need the app to use either.</p>
 <div class="btns"><a class="btn dark" href="#download-claude">Get the Claude plugin</a><a class="btn dark" href="#download-codex">Get the Codex draft</a></div></div>
 <div><pre class="trace" tabindex="0"><code><i>&gt;&gt;&gt;</i> rule(<s>"never delete my passport"</s>)
@@ -57,14 +58,14 @@
 <i>&gt;&gt;&gt;</i> claude.delete(<s>"passport_demo.pdf"</s>)
 <em class="ask">StepStopped</em>: never delete my passport
 <i>&gt;&gt;&gt;</i> <s>"passport_demo.pdf"</s> <u>in</u> folder
-<em class="run">True</em></code></pre><p class="cap">What happened when we tried the Claude plugin on 29 December 2026, retold as Python</p></div></div>
+<em class="run">True</em></code></pre><p class="cap">What happened when we tried an earlier Claude plugin on 29 December 2026, retold as Python</p></div></div>
 <table class="stack"><thead><tr><th>question</th><th>the app</th><th>Claude plugin</th><th>Codex plugin, first draft</th></tr></thead><tbody>
 <tr><td>When does it check?</td><td>After a step</td><td>Before a step</td><td>Before a step</td></tr>
 <tr><td>Can it stop a step?</td><td>No</td><td class="run">Yes</td><td>Yes, but Codex goes ahead if the plugin fails</td></tr>
 <tr><td>Which agents does it cover?</td><td class="run">Claude Code and Codex</td><td>Claude Code</td><td>Codex in PowerShell</td></tr>
 <tr><td>Who judges an unclear step?</td><td>You choose</td><td>Claude Haiku on your own plan, then you</td><td>You</td></tr>
 <tr><td>Does it use the app’s rules?</td><td>They are its own</td><td class="run">Yes, both keep one set</td><td>It can copy them in when you ask</td></tr></tbody></table>
-<details><summary>Technical details</summary><p>A plugin is code that runs inside your agent, so only install one if you trust us. We shrink our code before we pack it, so the files aren’t easy to read.</p><p>The Claude plugin works in the terminal and in the Code tab of the desktop app. It doesn’t work in normal Claude chats. Claude Code deletes the plugin’s own copy of your rules if you don’t use it for a while, usually 30 days.</p></details></div></section>
+<details><summary>Technical details</summary><p>A plugin is code that runs inside your agent, so only install one if you trust us. We shrink our code before we pack it, so the files aren’t easy to read.</p><p>The Claude plugin works in the terminal and in the Code tab of the desktop app. It doesn’t work in normal Claude chats. Claude Code deletes the plugin’s own copy of your rules if you don’t use it for a while, usually 30 days.</p><p>A “never” rule stops a Claude step without asking, so type <code>/autonomy review</code> to answer afterwards. <code>/autonomy flag</code> marks a step that bothered you, and <code>/autonomy answers</code> counts your answers.</p><p>To update the Claude plugin, replace the <code>Autonomy-plugin</code> folder with the new one and start a new session.</p></details></div></section>
 
 <section class="fn" id="data"><h2><u>def</u> <b>keep_<wbr>it_<wbr>on_<wbr>this_<wbr>computer</b>(data):</h2>
 <div class="body"><p class="doc">We never receive your records, your rules or your report. An AI company sees a part only if you paste a request into your own AI, connect your own key, or use the Claude plugin.</p>
@@ -73,7 +74,8 @@
 <tr><td>Your report and rules</td><td>Your computer</td><td class="none">None</td></tr>
 <tr><td>The request for suggested rules</td><td>Your computer, until you paste it</td><td>The AI you paste it into</td></tr>
 <tr><td>A step that needs judgement</td><td>Your computer</td><td>The AI you chose, or None with Qwen</td></tr>
-<tr><td>A step the Claude plugin can’t settle</td><td>Your computer</td><td>Anthropic, through your own Claude plan</td></tr></tbody></table>
+<tr><td>A step the Claude plugin can’t settle</td><td>Your computer</td><td>Anthropic, through your own Claude plan</td></tr>
+<tr><td>Your answers in the Claude plugin</td><td>Your computer</td><td>Anthropic, only if you ask for a report with <code>/autonomy:report</code></td></tr></tbody></table>
 <details><summary>Technical details</summary><p>Before a step goes to an AI company, the app swaps the names, addresses and keys it recognises for labels such as <code>[email 1]</code>, and shows you the result first. It can miss some, so read it before you send it.</p><p>If you use a key, the company’s own prices apply. The app stops at 200 questions a day.</p><p>Claude Code and Codex already send your work to the companies that make them. Autonomy doesn’t change that.</p></details></div></section>
 
 <section class="fn"><h2><i>&gt;&gt;&gt;</i> autonomy == <b>permission_<wbr>prompts</b><br><span class="false">False</span></h2>
@@ -96,7 +98,7 @@
 <p>We don’t sell agents, so we gain nothing from telling you to trust one. Some jobs are safe to leave alone, some need a look afterwards, and some should wait for your yes. You decide which is which.</p></div></section>
 
 <section class="fn" id="versions"><h2>autonomy.<b>__version__</b></h2>
-<ul class="vers"><li><b>1.4.0</b><time>The app, for Mac and Windows</time><p>Understands connected file apps and synced folders, and asks an AI only about what code can’t settle.</p></li><li><b>0.4.0</b><time>The Claude Code plugin</time><p>Sends notifications, shares one set of rules with the app, and can be switched to warnings only.</p></li><li><b>0.1.0</b><time>The Codex plugin, first draft</time><p>Checks steps in PowerShell on Windows. You add rules with a small setup program.</p></li></ul></section>
+<ul class="vers"><li><b>1.4.0</b><time>The app, for Mac and Windows</time><p>Understands connected file apps and synced folders, and asks an AI only about what code can’t settle.</p></li><li><b>0.5.0</b><time>The Claude Code plugin</time><p>Lets you answer each alert, flag a step that bothered you, and loosen a rule that is too strict.</p></li><li><b>0.1.0</b><time>The Codex plugin, first draft</time><p>Checks steps in PowerShell on Windows. You add rules with a small setup program.</p></li></ul></section>
 
 <section class="fn faqs" id="help"><div><h2><b>help</b>(autonomy)</h2></div>
 <div class="faq"><details open><summary>Is it a Python package?</summary><p>No. The site is dressed in Python because the people we’re building it for spend their day in code. You don’t need Python for any of it.</p></details>
