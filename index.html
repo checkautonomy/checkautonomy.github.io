@@ -47,21 +47,25 @@
 <details><summary>Technical details</summary><p>Plain code settles the clear rules. For a rule that needs judgement, such as “never send anything rude to a client”, you choose who decides: yourself, Qwen running on your computer, or Claude, ChatGPT or Grok with your own key.</p><p>Qwen is a 2.7 GB download and uses about 3 GB of memory while it answers. It misses more than the large models do.</p></details></div></div></section>
 
 <section class="fn" id="plugins"><h2><u>class</u> <b>Plugin</b>(Autonomy):</h2>
-<div class="body"><p class="doc">The app tells you after a step. A plugin sits inside your agent and checks each step before it happens, so it can stop one or make the agent ask you.</p>
-<div class="plug"><div><p>Add a rule in plain words, such as “never delete my passport”. The plugin shows you what it will check, and the rule only counts once you say yes.</p>
-<p>In Claude Code you can also say what you thought of a step: “OK this time”, “Not OK” or “Rule is too strict”. If a rule is too strict, you pick how to loosen it.</p>
-<p>There is one for Claude Code and a first draft for Codex. You don’t need the app to use either.</p>
-<div class="btns"><a class="btn dark" href="#download-claude">Get the Claude plugin</a><a class="btn dark" href="#download-codex">Get the Codex draft</a></div></div>
-<div><pre class="trace" tabindex="0"><code><i>&gt;&gt;&gt;</i> rule(<s>"never delete my passport"</s>)
-<i>&gt;&gt;&gt;</i> claude.delete(<s>"notes.txt"</s>)
-<em class="run">True</em>
-<i>&gt;&gt;&gt;</i> claude.delete(<s>"passport_demo.pdf"</s>)
-<em class="ask">StepStopped</em>: never delete my passport
-<i>&gt;&gt;&gt;</i> <s>"passport_demo.pdf"</s> <u>in</u> folder
-<em class="run">True</em></code></pre><p class="cap">What happened when we tried an earlier Claude plugin on 29 December 2026, retold as Python</p></div></div>
+<div class="body"><p class="doc">The app reads the record after a step. A plugin sits inside your agent and compares each step with your rules before it happens. You don’t need the app to use one.</p>
+<div class="plug two"><div><h3>For Claude Code</h3>
+<p>It tells you when Claude is about to break one of your rules, and keeps track of what you thought of it.</p>
+<ul><li><b>Rules in your own words.</b> Write “never delete my passport”. You see what it will check, and it only counts once you say yes.</li>
+<li><b>Notifications.</b> You get one when a rule is broken or when Claude is waiting for your answer. You can have warnings only.</li>
+<li><b>Your answers.</b> Say “OK this time”, “Not OK” or “Rule is too strict”. If a rule is too strict, you pick how to loosen it.</li>
+<li><b>A report.</b> It shows what Claude did in recent sessions and what you were comfortable with. Then it suggests what to leave alone, what to look over afterwards and what should ask you first.</li></ul>
+<div class="btns"><a class="btn dark" href="#download-claude">Get the Claude plugin</a></div></div>
+<div><h3>For Codex, a first draft</h3>
+<p>It compares each Codex step with a short list of rules on your computer. It is simpler than the Claude plugin.</p>
+<ul><li><b>Short rules.</b> Type <code>autonomy never delete passport</code> or <code>autonomy ask online</code>. They cover deleting, changing, reading and sending online.</li>
+<li><b>Questions in the chat.</b> When a step needs your yes, Codex is told to ask you. Type “yes, once” to allow that one step.</li>
+<li><b>No AI in the check.</b> Plain code on your computer compares the step with your rules.</li>
+<li><b>Not there yet.</b> It has no notifications, no report and no “too strict” answer. Our tests so far use made-up steps.</li></ul>
+<div class="btns"><a class="btn dark" href="#download-codex">Get the Codex draft</a></div></div></div>
+<p class="both">Both can miss a broken rule, so keep your backups.</p>
 <table class="stack"><thead><tr><th>question</th><th>the app</th><th>Claude plugin</th><th>Codex plugin, first draft</th></tr></thead><tbody>
 <tr><td>When does it check?</td><td>After a step</td><td>Before a step</td><td>Before a step</td></tr>
-<tr><td>Can it stop a step?</td><td>No</td><td class="run">Yes</td><td>Yes, but Codex goes ahead if the plugin fails</td></tr>
+<tr><td>Can it stop a step?</td><td>No</td><td>It tries to, unless you choose warnings only</td><td>It tries to, but Codex goes ahead if the plugin fails</td></tr>
 <tr><td>Which agents does it cover?</td><td class="run">Claude Code and Codex</td><td>Claude Code</td><td>Codex in PowerShell</td></tr>
 <tr><td>Who judges an unclear step?</td><td>You choose</td><td>Claude Haiku on your own plan, then you</td><td>You</td></tr>
 <tr><td>Does it use the app’s rules?</td><td>They are its own</td><td class="run">Yes, both keep one set</td><td>It can copy them in when you ask</td></tr></tbody></table>
@@ -81,14 +85,14 @@
 <section class="fn"><h2><i>&gt;&gt;&gt;</i> autonomy == <b>permission_<wbr>prompts</b><br><span class="false">False</span></h2>
 <div class="body"><p>Your agent can already ask before it acts. That stops mistakes early, so keep it on. Autonomy adds rules that you wrote, checked by something other than the agent.</p>
 <table class="stack mine"><thead><tr><th>question</th><th>the agent’s own prompts</th><th>autonomy</th></tr></thead><tbody>
-<tr><td>Can it stop a step?</td><td class="run">Yes, before it runs</td><td>The plugins can, but the app can’t</td></tr>
+<tr><td>Can it stop a step?</td><td class="run">Yes, before it runs</td><td>The plugins try to, but the app can’t</td></tr>
 <tr><td>Who checks the agent?</td><td>The agent’s own program</td><td>Our code, using your rules</td></tr>
 <tr><td>Does one set of rules cover both agents?</td><td>No, each has its own settings</td><td class="run">Yes, in the app</td></tr>
 <tr><td>What if you clicked yes too fast?</td><td>The step runs</td><td class="run">You can find it in the app’s record later</td></tr></tbody></table></div></section>
 
 <section class="fn" id="limits"><h2><u>class</u> <b>Limits</b>(Exception):</h2>
 <div class="body"><p class="doc">Read these before you rely on Autonomy.</p>
-<ul><li>The app can’t stop an agent. You hear about a step after it happened, so keep backups. A plugin can stop a step, but only inside its own agent.</li><li>It can miss a broken rule, and it can raise a false alarm.</li><li>It can’t see inside a script that your agent runs.</li><li>It only knows about work that Claude Code or Codex recorded on this computer.</li><li>An agent could edit its own record. The app looks for that, but a careful edit could get past it.</li><li>If the Codex plugin is switched off, not trusted or crashes, Codex carries on without it.</li><li>These are early versions. We have tested them mostly with made-up work, and few people have used them.</li></ul></div></section>
+<ul><li>The app can’t stop an agent. You hear about a step after it happened, so keep backups. A plugin tries to stop a step inside its own agent, but some get past it.</li><li>It can miss a broken rule, and it can raise a false alarm.</li><li>It can’t see inside a script that your agent runs.</li><li>It only knows about work that Claude Code or Codex recorded on this computer.</li><li>An agent could edit its own record. The app looks for that, but a careful edit could get past it.</li><li>If the Codex plugin is switched off, not trusted or crashes, Codex carries on without it.</li><li>These are early versions. We have tested them mostly with made-up work, and few people have used them.</li></ul></div></section>
 
 <section class="get" id="download"><div class="cb"><h2><u>import</u> autonomy</h2><p>That line won’t work in Python, because Autonomy is an ordinary app and not a package. Pick the app for your computer, a plugin for your agent, or both. They are free early versions.</p>
 <div class="os" id="os"></div></div></section>
